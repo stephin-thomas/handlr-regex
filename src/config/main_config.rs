@@ -428,7 +428,7 @@ struct AppsEntry {
 #[derive(PartialEq, Eq, PartialOrd, Ord, Tabled, Serialize)]
 struct MimeAppsEntry {
     mime: String,
-    #[tabled(display("Self::display_handlers", self))]
+    #[tabled(display("Self::display_handlers", &self.separator))]
     handlers: Vec<String>,
     #[tabled(skip)]
     #[serde(skip_serializing)]
@@ -455,8 +455,11 @@ impl MimeAppsEntry {
     }
 
     /// Display list of handlers as a string
-    fn display_handlers(handlers: &[String], entry: &Self) -> String {
-        handlers.join(&entry.separator)
+    fn display_handlers(
+        handlers: &Vec<std::string::String>,
+        sep: &str,
+    ) -> String {
+        handlers.join(sep)
     }
 }
 

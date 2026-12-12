@@ -111,9 +111,9 @@ impl DesktopEntry {
         languages: &Languages,
     ) -> Result<DesktopEntry> {
         let fd_entry = Entry::parse_file(path)?;
-        let fd_entry = fd_entry.section("Desktop Entry").ok_or_else(|| {
-            Error::BadEntry(path.to_path_buf(), "Desktop Entry".to_string())
-        })?;
+        let fd_entry = fd_entry
+            .section("Desktop Entry")
+            .ok_or(Error::NoDesktopEntry(path.to_path_buf()))?;
 
         let entry_error = |field_name: &str| -> Error {
             Error::BadEntry(path.to_path_buf(), field_name.to_string())
@@ -122,19 +122,15 @@ impl DesktopEntry {
         let entry = DesktopEntry {
             name: languages
                 .iter()
-                .filter_map(|lang| {
-                    fd_entry
-                        .attr_with_param("Name", lang)
-                        .first()
-                        .map(|s| s.as_str())
-                })
+                .flat_map(|lang| fd_entry.attr_with_param("Name", lang))
                 .next()
-                .or_else(|| fd_entry.attr("Name").first().map(|s| s.as_str()))
+                .or_else(|| fd_entry.attr("Name").first())
                 .ok_or(entry_error("Name"))?
                 .to_string(),
             exec: fd_entry
                 .attr("Exec")
-                .first()
+                .iter()
+                .next()
                 .ok_or(entry_error("Exec"))?
                 .to_string(),
             file_name: path.file_name().unwrap_or_default().to_owned(),

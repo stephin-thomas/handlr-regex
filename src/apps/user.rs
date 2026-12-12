@@ -325,9 +325,7 @@ impl MimeApps {
     fn path() -> Result<PathBuf> {
         let mut config = xdg::BaseDirectories::new()
             .get_config_home()
-            .ok_or_else(|| {
-                Error::BadPath("$XDG_CONFIG_HOME or $HOME not set".to_string())
-            })?;
+            .ok_or(Error::NoHome)?;
         config.push("mimeapps.list");
         Ok(config)
     }

@@ -1,7 +1,7 @@
 {
   inputs = {
     naersk.url = "github:nix-community/naersk/master";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     utils.url = "github:numtide/flake-utils";
   };
 
@@ -45,6 +45,7 @@
           mkShell {
             buildInputs = [
               cargo
+              cargo-edit
               cargo-insta # Adds `cargo insta` command for reviewing snapshots
               cargo-mutants # Adds `cargo mutants` command for mutation testing
               clippy # Adds more checks to cargo
