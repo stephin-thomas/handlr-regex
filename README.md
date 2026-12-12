@@ -14,8 +14,24 @@ Fork of the original [handlr](https://github.com/chmln/handlr)
 - Optional wildcard support like `text/*`
 - Automatically removes invalid/wrong `.desktop` entries from `mimeapps.list`
 - Helper commands like `launch`, `get --json`, `mime --json` for your scripting needs
+- List installed applications and their desktop files with `apps`
 - Unnecessarily fast (written in Rust)
 - Single compiled binary with no dependencies
+
+## Changes from upstream
+
+This fork is based on [Anomalocaridid/handlr-regex](https://github.com/Anomalocaridid/handlr-regex) and adds the following on top of it:
+
+- **`apps` subcommand** — list all installed `.desktop` applications along with their desktop file names. This makes it easy to find the exact desktop file name to pass to `handlr set`.
+  ```sh
+  # List all installed applications
+  handlr apps
+
+  # List only applications that handle a mime type or extension
+  handlr apps application/pdf
+  handlr apps .png
+  ```
+- Updated dependencies and minor lint fixes.
 
 ## Usage
 
@@ -38,6 +54,9 @@ handlr set application/pdf evince.desktop
 
 # List default apps
 handlr list
+
+# List installed applications and their .desktop files
+handlr apps
 
 # Get the handler for a mime/extension
 $ handlr get .png
